@@ -1,0 +1,41 @@
+{
+  "info": {
+    "name": "TM-B API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"email\": \"admin@example.com\", \"password\": \"Password123\" }" },
+        "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "auth", "login" ] }
+      }
+    },
+    {
+      "name": "Auth - Verify OTP",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{ \"userId\": 1, \"otp\": \"123456\" }" }, "url": { "raw": "http://localhost:5000/api/auth/verify-otp", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "auth", "verify-otp" ] } }
+    },
+    {
+      "name": "Auth - Refresh",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{ \"refreshToken\": \"{{refreshToken}}\" }" }, "url": { "raw": "http://localhost:5000/api/auth/refresh", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "auth", "refresh" ] } }
+    },
+    {
+      "name": "Projects - Create",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{accessToken}}" }], "body": { "mode": "raw", "raw": "{ \"name\": \"Sample Project\", \"description\": \"Demo project\", \"budget\": 1000 }" }, "url": { "raw": "http://localhost:5000/api/projects", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "projects" ] } }
+    },
+    {
+      "name": "Projects - List",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": { "raw": "http://localhost:5000/api/projects", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "projects" ] } }
+    },
+    {
+      "name": "Tasks - Create",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{accessToken}}" }], "body": { "mode": "raw", "raw": "{ \"projectId\": 1, \"title\": \"First Task\", \"description\": \"Task description\" }" }, "url": { "raw": "http://localhost:5000/api/tasks", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "tasks" ] } }
+    },
+    {
+      "name": "Tasks - List",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": { "raw": "http://localhost:5000/api/tasks", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "tasks" ] } }
+    }
+  ]
+}
